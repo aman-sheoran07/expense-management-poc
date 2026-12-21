@@ -1,3 +1,4 @@
+
 server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
@@ -5,6 +6,7 @@ server:
 spring:
   application:
     name: spring-expense-service
+
   datasource:
     url: jdbc:postgresql://${DATABASE_HOST:127.0.0.1}:${DATABASE_PORT:5432}/${DATABASE_NAME:expense_management}
     username: ${DATABASE_USERNAME:expense_app}
@@ -16,6 +18,7 @@ spring:
       minimum-idle: ${DB_POOL_MIN_IDLE:2}
       connection-timeout: 30000
       validation-timeout: 5000
+
   jpa:
     open-in-view: false
     hibernate:
@@ -24,11 +27,17 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+
   flyway:
     enabled: true
     locations: classpath:db/migration
     validate-on-migrate: true
     clean-disabled: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
 
 management:
   endpoints:
@@ -58,13 +67,3 @@ info:
 invoice:
   processing:
     base-url: ${PYTHON_SERVICE_URL:http://127.0.0.1:8000}
-
-  invoice:
-    processing:
-      base-url: ${PYTHON_SERVICE_URL:http://127.0.0.1:8000}
-
-  spring:
-    servlet:
-      multipart:
-        max-file-size: 10MB
-        max-request-size: 11MB
