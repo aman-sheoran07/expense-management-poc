@@ -1,0 +1,386 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #263238;
+}
+
+header {
+    background: #17365d;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+main {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.panel, .claim-card {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+#loginSection {
+    max-width: 420px;
+    margin: 60px auto;
+}
+
+label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccd3dc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: 0;
+    border-radius: 5px;
+    padding: 11px 18px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #104f82;
+}
+
+button.secondary {
+    background: #526579;
+}
+
+button.danger {
+    background: #b23b3b;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 5px;
+}
+
+.welcome p {
+    color: #667;
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px 20px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.claim-card h3 {
+    margin-top: 0;
+}
+
+.claim-meta {
+    color: #667;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.status {
+    display: inline-block;
+    background: #e7eef8;
+    color: #174a78;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.item-form {
+    border-top: 1px solid #e3e7ed;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.message {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.error {
+    color: #c62828;
+}
+
+.success {
+    color: #218044;
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: #667;
+    background: white;
+    border-radius: 8px;
+}
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .welcome {
+        align-items: flex-start;
+    }
+}
+
+
+
+
+/* Invoice upload and invoice list */
+
+.invoice-section {
+    border-top: 1px solid #e3e7ed;
+    margin-top: 22px;
+    padding-top: 16px;
+}
+
+.invoice-section h4 {
+    margin-bottom: 12px;
+}
+
+.invoice-form {
+    background: #f7f9fc;
+    border: 1px solid #e3e7ed;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.invoice-form input[type="file"] {
+    background: white;
+    padding: 10px;
+}
+
+.file-hint {
+    color: #667;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.upload-button {
+    margin-top: 8px;
+}
+
+.invoice-list {
+    display: grid;
+    gap: 10px;
+}
+
+.invoice-item {
+    padding: 12px;
+    background: #f4f7fa;
+    border-left: 4px solid #1769aa;
+    border-radius: 4px;
+}
+
+.invoice-item strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.invoice-item p {
+    color: #667;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.empty-invoices {
+    color: #667;
+    font-size: 13px;
+}
+
+.invoice-message {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.claim-readonly {
+    color: #667;
+    font-size: 13px;
+}
+
+
+
+.claim-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.claim-heading h4 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.claim-number {
+    color: #667;
+    font-size: 12px;
+    margin: 0;
+}
+
+.expense-section,
+.receipt-section {
+    border-top: 1px solid #e3e7ed;
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+.expense-section h4,
+.receipt-section h4 {
+    margin: 0 0 6px;
+}
+
+.section-description {
+    color: #667;
+    font-size: 13px;
+    margin: 6px 0 15px;
+}
+
+.expense-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+}
+
+.expense-grid .full {
+    grid-column: 1 / -1;
+}
+
+.expense-form input,
+.invoice-form input {
+    width: 100%;
+}
+
+.primary-button,
+.submit-claim {
+    background: #1769aa;
+}
+
+.secondary-button {
+    background: #526579;
+}
+
+.invoice-form {
+    background: #f7f9fc;
+    border: 1px solid #e3e7ed;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.file-hint {
+    color: #667;
+    font-size: 12px;
+}
+
+.invoice-list {
+    display: grid;
+    gap: 8px;
+}
+
+.invoice-item {
+    background: #f4f7fa;
+    border-left: 4px solid #1769aa;
+    border-radius: 4px;
+    padding: 12px;
+}
+
+.invoice-item strong {
+    overflow-wrap: anywhere;
+}
+
+.invoice-item p {
+    color: #667;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.empty-invoices {
+    color: #667;
+    font-size: 13px;
+}
+
+.claim-actions {
+    border-top: 1px solid #e3e7ed;
+    margin-top: 18px;
+    padding-top: 10px;
+}
+
+.claim-readonly {
+    color: #667;
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    .expense-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-grid .full {
+        grid-column: auto;
+    }
+
+    .claim-heading {
+        flex-direction: column;
+    }
+}

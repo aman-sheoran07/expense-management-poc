@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Management</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+    <h1>Expense Management</h1>
+    <button id="logoutButton" hidden>Logout</button>
+</header>
+
+<main>
+    <section id="loginSection" class="panel">
+        <h2>Employee Login</h2>
+        <form id="loginForm">
+            <label>Username</label>
+            <input id="username" required autocomplete="username">
+
+            <label>Password</label>
+            <input id="password" type="password" required
+                   autocomplete="current-password">
+
+            <button type="submit">Login</button>
+            <p id="loginMessage" class="message"></p>
+        </form>
+    </section>
+
+    <section id="dashboardSection" hidden>
+        <div class="welcome">
+            <div>
+                <h2>Employee Dashboard</h2>
+                <p>Manage your expense claims.</p>
+            </div>
+            <button id="refreshButton" class="secondary">Refresh</button>
+        </div>
+
+        <section class="panel">
+            <h3>Create Expense Claim</h3>
+            <form id="claimForm" class="form-grid">
+                <div>
+                    <label>Claim title</label>
+                    <input id="claimTitle" maxlength="200" required>
+                </div>
+                <div>
+                    <label>Currency</label>
+                    <input id="claimCurrency" value="USD"
+                           maxlength="3" pattern="[A-Z]{3}" required>
+                </div>
+                <div class="full">
+                    <label>Description</label>
+                    <textarea id="claimDescription" maxlength="2000"></textarea>
+                </div>
+                <div class="full">
+                    <button type="submit">Create Claim</button>
+                </div>
+            </form>
+            <p id="claimMessage" class="message"></p>
+        </section>
+
+        <section>
+            <h3>My Expense Claims</h3>
+            <div id="claimsContainer"></div>
+        </section>
+    </section>
+</main>
+
+<script src="/app.js?v=3" defer></script>
+</body>
+</html>
