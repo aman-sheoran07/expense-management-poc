@@ -29,3 +29,10 @@ reports/
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated Maven Shade output
+dependency-reduced-pom.xml
+
+# Local test invoices
+invoice-processing-service/test-invoice*.pdf
+invoice-processing-service/testInvoice*.pdf
