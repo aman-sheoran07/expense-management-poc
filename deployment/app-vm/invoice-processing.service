@@ -1,0 +1,47 @@
+
+[Unit]
+Description=Employee Expense Management - Invoice Processing API
+Documentation=https://github.com/aman-sheoran07/expense-management-poc
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/mnt/invoices
+
+[Service]
+Type=simple
+
+User=expenseapp
+Group=expenseapp
+
+WorkingDirectory=/opt/expense-management-poc/invoice-processing-service
+
+EnvironmentFile=/etc/expense-management/app.env
+Environment=INVOICE_STORAGE_PATH=/mnt/invoices
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+# Refuse to start unless the invoice directory is on CIFS
+# and the service account can write to it.
+ExecStartPre=/usr/bin/findmnt --noheadings --types cifs --target /mnt/invoices
+ExecStartPre=/usr/bin/test -w /mnt/invoices
+
+ExecStart=/opt/expense-management-poc/invoice-processing-service/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=90
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/mnt/invoices
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=invoice-processing-service
+
+[Install]
+WantedBy=multi-user.target
